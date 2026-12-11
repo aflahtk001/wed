@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Allura", cursive;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+
+  --color-alabaster: #F7F4EF;
+  --color-slate-dust: #DCE2E6;
+  --color-charcoal: #2C2B29;
+  --color-taupe: #6E6A63;
+  --color-olive-sage: #7E8264;
+  --color-olive-sage-dark: #686C51;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-charcoal);
+    background-color: #242321;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Subtle organic cotton-paper grain overlay */
+@layer components {
+  .paper-texture {
+    position: relative;
+  }
+
+  .paper-texture::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.055;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 220px 220px;
+  }
+
+  .paper-texture > * {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* Guarantee React Three Fiber wrapper and canvas never intercept clicks or touch scrolling */
+.three-overlay,
+.three-overlay * {
+  pointer-events: none !important;
+  touch-action: auto !important;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1f1e1c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #7E8264;
+  border-radius: 9999px;
+}
