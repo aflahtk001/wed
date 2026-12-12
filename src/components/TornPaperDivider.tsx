@@ -24,7 +24,7 @@ const TORN_EDGE_LINE_PATHS: Record<1 | 2 | 3, string> = {
  * photography and paper sections without hard horizontal cuts.
  */
 export const TornPaperDivider: React.FC<TornPaperDividerProps> = ({
-  fill = '#F7F4EF',
+  fill = '#FBF5F1',
   position = 'bottom',
   variant = 1,
   className = '',
@@ -41,13 +41,13 @@ export const TornPaperDivider: React.FC<TornPaperDividerProps> = ({
       <svg
         viewBox="0 0 430 40"
         preserveAspectRatio="none"
-        className="block w-full h-7 sm:h-8 drop-shadow-[0_-1px_2px_rgba(44,43,41,0.08)]"
+        className="block w-full h-7 sm:h-8 drop-shadow-[0_-1px_2px_rgba(59,35,40,0.08)]"
       >
         {/* Subtle deckle paper fiber shadow just behind the tear */}
         <path
           d={TORN_EDGE_LINE_PATHS[variant]}
           fill="none"
-          stroke="rgba(44, 43, 41, 0.14)"
+          stroke="rgba(59, 35, 40, 0.14)"
           strokeWidth="1.5"
           transform="translate(0, -1)"
         />

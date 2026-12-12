@@ -10,9 +10,8 @@ import { HeroSection } from './components/HeroSection';
 import { CountdownSection } from './components/CountdownSection';
 import { VisitorNoteSection } from './components/VisitorNoteSection';
 import { ScheduleTimelineSection } from './components/ScheduleTimelineSection';
-import { PhotoGallerySection } from './components/PhotoGallerySection';
 import { WhatsAppRsvpSection } from './components/WhatsAppRsvpSection';
-import { BotanicalBranchIcon } from './components/Icons';
+import { BotanicalBranchIcon, BotanicalHairlineDivider } from './components/Icons';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -67,59 +66,157 @@ export function App() {
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // 1. Staggered fade-up reveals for section headings, icons, and text blocks
-        const revealGroups = gsap.utils.toArray<HTMLElement>('.reveal-group', container);
-        revealGroups.forEach((group) => {
-          const items = gsap.utils.toArray<HTMLElement>('.reveal-item', group);
-          if (items.length === 0) return;
+        // 0. Continuous scroll parallax & reverse fade for Hero section
+        const heroSection = container.querySelector<HTMLElement>('.hero-section');
+        const heroImg = container.querySelector<HTMLElement>('.hero-parallax-img');
+        const heroTop = container.querySelector<HTMLElement>('.hero-parallax-top');
+        const heroBottom = container.querySelector<HTMLElement>('.hero-parallax-bottom');
 
-          gsap.from(items, {
-            y: 24,
-            opacity: 0,
-            duration: 0.8,
-            stagger: 0.1,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: group,
-              start: 'top 85%',
-              once: true,
-            },
-          });
+        if (heroSection && heroImg) {
+          gsap.fromTo(
+            heroImg,
+            { yPercent: 0, scale: 1 },
+            {
+              yPercent: 10,
+              scale: 1.06,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: heroSection,
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true,
+              },
+            }
+          );
+        }
+
+        if (heroSection && heroTop) {
+          gsap.fromTo(
+            heroTop,
+            { y: 0, opacity: 1 },
+            {
+              y: -24,
+              opacity: 0.1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: heroSection,
+                start: 'top top',
+                end: '65% top',
+                scrub: 0.25,
+              },
+            }
+          );
+        }
+
+        if (heroSection && heroBottom) {
+          gsap.fromTo(
+            heroBottom,
+            { y: 0, opacity: 1 },
+            {
+              y: -32,
+              opacity: 0.08,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: heroSection,
+                start: 'top top',
+                end: '85% top',
+                scrub: 0.25,
+              },
+            }
+          );
+        }
+
+        // 1. Bidirectional fade/slide reveal for every text block, icon wrapper, button, and form field
+        const revealItems = gsap.utils.toArray<HTMLElement>('.reveal-item', container);
+        revealItems.forEach((item) => {
+          gsap.fromTo(
+            item,
+            { y: 22, opacity: 0, scale: 0.985 },
+            {
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 0.72,
+              ease: 'power2.out',
+              overwrite: 'auto',
+              scrollTrigger: {
+                trigger: item,
+                start: 'top 93%',
+                end: 'bottom 7%',
+                toggleActions: 'play reverse play reverse',
+              },
+            }
+          );
         });
 
-        // 3. SVG stroke-dashoffset animations for fine-line icons
+        // 2. Botanical hairline dividers expand from center and collapse in reverse on scroll up
+        const dividers = gsap.utils.toArray<HTMLElement>('.gsap-divider', container);
+        dividers.forEach((divider) => {
+          const lines = divider.querySelectorAll<HTMLElement>('.gsap-divider-line');
+          if (lines.length === 0) return;
+
+          gsap.fromTo(
+            lines,
+            { scaleX: 0, opacity: 0 },
+            {
+              scaleX: 1,
+              opacity: 1,
+              duration: 0.8,
+              ease: 'power2.out',
+              overwrite: 'auto',
+              scrollTrigger: {
+                trigger: divider,
+                start: 'top 93%',
+                end: 'bottom 7%',
+                toggleActions: 'play reverse play reverse',
+              },
+            }
+          );
+        });
+
+        // 3. SVG stroke-dashoffset animations for fine-line icons (draw down, un-draw on reverse)
         const drawSvgs = gsap.utils.toArray<SVGSVGElement>('svg.gsap-draw', container);
         drawSvgs.forEach((svg) => {
-          const shapes = svg.querySelectorAll<SVGGeometryElement>(
-            'path, circle, rect, line, polyline, polygon, ellipse'
+          const shapes = Array.from(
+            svg.querySelectorAll<SVGGeometryElement>(
+              'path, circle, rect, line, polyline, polygon, ellipse'
+            )
           );
           if (shapes.length === 0) return;
 
-          shapes.forEach((shape) => {
+          const lengths = shapes.map((shape) => {
             try {
               const length = shape.getTotalLength();
-              if (!Number.isFinite(length) || length <= 0) return;
+              if (!Number.isFinite(length) || length <= 0) return 0;
               gsap.set(shape, {
                 strokeDasharray: length,
                 strokeDashoffset: length,
               });
+              return length;
             } catch {
-              // Ignore non-geometry elements
+              return 0;
             }
           });
 
-          gsap.to(shapes, {
-            strokeDashoffset: 0,
-            duration: 1.25,
-            stagger: 0.08,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: svg,
-              start: 'top 86%',
-              once: true,
+          gsap.fromTo(
+            shapes,
+            {
+              strokeDashoffset: (index: number) => lengths[index] ?? 0,
             },
-          });
+            {
+              strokeDashoffset: 0,
+              duration: 1.05,
+              stagger: 0.06,
+              ease: 'power2.out',
+              overwrite: 'auto',
+              scrollTrigger: {
+                trigger: svg,
+                start: 'top 93%',
+                end: 'bottom 7%',
+                toggleActions: 'play reverse play reverse',
+              },
+            }
+          );
         });
 
         // 4. Progressive vertical line drawing down the schedule timeline
@@ -161,40 +258,46 @@ export function App() {
         />
       )}
 
-      {/* Fixed, blurred, monochromatic full-screen background photograph for desktop */}
+      {/* Fixed, blurred, warm blush-toned full-screen background photograph for desktop */}
       <div
         aria-hidden="true"
-        className="fixed inset-0 -z-10 overflow-hidden bg-[#242321]"
+        className="fixed inset-0 -z-10 overflow-hidden bg-[#2B1B1F]"
       >
         <img
           src={WEDDING_CONFIG.heroImage}
           alt=""
-          className="w-full h-full object-cover grayscale contrast-105 brightness-[0.55] blur-lg scale-110"
+          className="w-full h-full object-cover saturate-110 contrast-105 brightness-[0.42] blur-xl scale-110"
         />
-        <div className="absolute inset-0 bg-[#2C2B29]/25" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#2B1B1F]/55 via-[#542D34]/35 to-[#2B1B1F]/70" />
       </div>
 
       {/* Fixed, non-blocking 3D botanical leaves, golden dust, & hero wreath */}
       <ThreeCanvasOverlay />
 
       {/* Centered mobile-first invitation card container */}
-      <main className="relative z-10 w-full max-w-[430px] mx-auto min-h-screen bg-[#F7F4EF] shadow-2xl overflow-x-clip">
+      <main className="relative z-10 w-full max-w-[430px] mx-auto min-h-screen bg-[#FBF5F1] shadow-[0_25px_70px_rgba(24,12,15,0.55)] overflow-x-clip">
         <HeroSection />
-        <CountdownSection />
+        {WEDDING_CONFIG.targetIsoDate && <CountdownSection />}
         <VisitorNoteSection />
         <ScheduleTimelineSection />
-        <PhotoGallerySection />
+        <div className="paper-texture bg-[#FBF5F1] px-7">
+          <BotanicalHairlineDivider className="my-0" />
+        </div>
         <WhatsAppRsvpSection />
 
         {/* Editorial Colophon Footer */}
-        <footer className="paper-texture bg-[#F7F4EF] border-t border-[#2C2B29]/10 px-6 py-8 text-center">
-          <div className="flex flex-col items-center gap-2 text-[#6E6A63]">
-            <BotanicalBranchIcon className="w-7 h-7 text-[#7E8264]" />
-            <p className="font-script text-2xl text-[#2C2B29]">
+        <footer className="paper-texture bg-[#FBF5F1] border-t border-[#3B2328]/10 px-6 pt-8 pb-20 text-center">
+          <div className="reveal-group flex flex-col items-center gap-2 text-[#6D4B52]">
+            <div className="reveal-item">
+              <BotanicalBranchIcon draw className="w-7 h-7 text-[#9E4E58]" />
+            </div>
+            <p className="reveal-item font-script text-2xl text-[#3B2328]">
               {WEDDING_CONFIG.coupleNames}
             </p>
-            <p className="font-sans text-[10px] tracking-[0.24em] uppercase">
-              {WEDDING_CONFIG.displayDate} &middot; {WEDDING_CONFIG.locationSummary}
+            <p className="reveal-item font-sans text-[10px] tracking-[0.24em] uppercase">
+              {WEDDING_CONFIG.displayDate
+                ? `${WEDDING_CONFIG.displayDate} · ${WEDDING_CONFIG.locationSummary}`
+                : WEDDING_CONFIG.locationSummary}
             </p>
           </div>
         </footer>

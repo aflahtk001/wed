@@ -44,35 +44,35 @@ export const CountdownSection: React.FC = () => {
   return (
     <section
       aria-labelledby="countdown-heading"
-      className="paper-texture bg-[#F7F4EF] px-6 pt-8 pb-12 text-center"
+      className="paper-texture bg-[#FBF5F1] px-6 pt-8 pb-12 text-center"
     >
       <div className="reveal-group">
         <p
           id="countdown-heading"
-          className="reveal-item font-sans text-[10px] font-medium tracking-[0.26em] uppercase text-[#6E6A63]"
+          className="reveal-item font-sans text-[10px] font-medium tracking-[0.26em] uppercase text-[#6D4B52]"
         >
           COUNTING DOWN TO FOREVER
         </p>
-        <h2 className="reveal-item mt-2 font-serif italic text-[1.7rem] text-[#2C2B29]">
+        <h2 className="reveal-item mt-2 font-serif italic text-[1.7rem] text-[#3B2328]">
           Until We Say &ldquo;I Do&rdquo;
         </h2>
 
         <div
           role="timer"
           aria-live="off"
-          className="reveal-item mt-7 grid grid-cols-4 gap-2 border-y border-[#2C2B29]/12 py-6"
+          className="mt-7 grid grid-cols-4 gap-2 border-y border-[#3B2328]/12 py-6"
         >
           {units.map((unit, idx) => (
             <div
               key={unit.label}
-              className={`flex flex-col items-center justify-center ${
-                idx < units.length - 1 ? 'border-r border-[#2C2B29]/10' : ''
+              className={`reveal-item flex flex-col items-center justify-center ${
+                idx < units.length - 1 ? 'border-r border-[#3B2328]/10' : ''
               }`}
             >
-              <span className="font-serif text-[2.25rem] sm:text-[2.5rem] leading-none font-normal text-[#2C2B29] tabular-nums">
+              <span className="font-serif text-[2.25rem] sm:text-[2.5rem] leading-none font-normal text-[#3B2328] tabular-nums">
                 {unit.value}
               </span>
-              <span className="mt-2 font-sans text-[9px] font-medium tracking-[0.2em] uppercase text-[#6E6A63]">
+              <span className="mt-2 font-sans text-[9px] font-medium tracking-[0.2em] uppercase text-[#6D4B52]">
                 {unit.label}
               </span>
             </div>

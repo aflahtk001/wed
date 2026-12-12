@@ -5,20 +5,22 @@
   --font-script: "Allura", cursive;
   --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
 
-  --color-alabaster: #F7F4EF;
-  --color-slate-dust: #DCE2E6;
-  --color-charcoal: #2C2B29;
-  --color-taupe: #6E6A63;
-  --color-olive-sage: #7E8264;
-  --color-olive-sage-dark: #686C51;
+  --color-blush-cream: #FBF5F1;
+  --color-rose-mist: #F4DFDE;
+  --color-espresso-plum: #3B2328;
+  --color-mauve-taupe: #6D4B52;
+  --color-rosewood: #9E4E58;
+  --color-rosewood-dark: #823D46;
+  --color-peach-blush: #E8A690;
+  --color-champagne-gold: #C4936E;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    color: var(--color-charcoal);
-    background-color: #242321;
+    color: var(--color-espresso-plum);
+    background-color: #2B1B1F;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -66,10 +68,10 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #1f1e1c;
+  background: #231518;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #7E8264;
+  background: #9E4E58;
   border-radius: 9999px;
 }

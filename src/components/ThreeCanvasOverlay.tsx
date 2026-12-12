@@ -237,16 +237,16 @@ const SimpleAmbientSymbols: React.FC<{
       <AmbientLayer
         geometry={leafGeom}
         items={leafItems}
-        color="#878D6D"
-        opacity={0.38}
+        color="#7D8E6C"
+        opacity={0.34}
         inputRef={inputRef}
         reducedMotion={reducedMotion}
       />
       <AmbientLayer
         geometry={sparkleGeom}
         items={sparkleItems}
-        color="#EBD49E"
-        opacity={0.46}
+        color="#F2C6B4"
+        opacity={0.48}
         flatTwinkle
         inputRef={inputRef}
         reducedMotion={reducedMotion}
@@ -254,8 +254,8 @@ const SimpleAmbientSymbols: React.FC<{
       <AmbientLayer
         geometry={moteGeom}
         items={moteItems}
-        color="#F3DFB2"
-        opacity={0.34}
+        color="#F4D0CE"
+        opacity={0.36}
         flatTwinkle
         inputRef={inputRef}
         reducedMotion={reducedMotion}

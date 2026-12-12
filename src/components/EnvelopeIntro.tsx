@@ -52,7 +52,7 @@ function createCottonPaperTexture(baseHex: string): THREE.CanvasTexture {
   return texture;
 }
 
-/** Create warm botanical olive-branch liner texture for the open envelope interior */
+/** Create warm botanical rose-gold & eucalyptus liner texture for the open envelope interior */
 function createBotanicalLinerTexture(): THREE.CanvasTexture {
   const width = 512;
   const height = 384;
@@ -62,12 +62,12 @@ function createBotanicalLinerTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext('2d');
 
   if (ctx) {
-    ctx.fillStyle = '#EFEBE2';
+    ctx.fillStyle = '#F8EFE9';
     ctx.fillRect(0, 0, width, height);
 
-    // Subtle botanical olive sprigs pattern inside liner
-    ctx.strokeStyle = 'rgba(126, 130, 100, 0.28)';
-    ctx.fillStyle = 'rgba(126, 130, 100, 0.16)';
+    // Subtle botanical eucalyptus & rose-gold sprigs pattern inside liner
+    ctx.strokeStyle = 'rgba(158, 78, 88, 0.26)';
+    ctx.fillStyle = 'rgba(125, 142, 108, 0.2)';
     ctx.lineWidth = 1.6;
 
     const drawSprig = (cx: number, cy: number, angle: number, scale: number) => {
@@ -111,7 +111,7 @@ function createBotanicalLinerTexture(): THREE.CanvasTexture {
   return texture;
 }
 
-/** Render dusty slate blue lower pocket face with subtle "For You & Yours" calligraphy */
+/** Render dusty blush-rose lower pocket face with subtle "For You & Yours" calligraphy */
 function createSlatePocketTexture(): THREE.CanvasTexture {
   const width = 1024;
   const height = 700;
@@ -121,18 +121,18 @@ function createSlatePocketTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext('2d');
 
   if (ctx) {
-    ctx.fillStyle = '#DCE2E6';
+    ctx.fillStyle = '#EED3D2';
     ctx.fillRect(0, 0, width, height);
 
     for (let i = 0; i < 2200; i++) {
       const x = Math.random() * width;
       const y = Math.random() * height;
       ctx.fillStyle =
-        i % 2 === 0 ? 'rgba(44,43,41,0.025)' : 'rgba(255,255,255,0.25)';
+        i % 2 === 0 ? 'rgba(59,35,40,0.025)' : 'rgba(255,255,255,0.28)';
       ctx.fillRect(x, y, 2, 2);
     }
 
-    ctx.fillStyle = '#4E5457';
+    ctx.fillStyle = '#5C3840';
     ctx.font = 'italic 400 42px "Cormorant Garamond", serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -207,7 +207,7 @@ function createInvitationCardTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext('2d');
 
   if (ctx) {
-    ctx.fillStyle = '#F7F4EF';
+    ctx.fillStyle = '#FBF5F1';
     ctx.fillRect(0, 0, width, height);
 
     // Subtle warm paper-cut inner edge vignette for recessed depth
@@ -219,9 +219,9 @@ function createInvitationCardTexture(): THREE.CanvasTexture {
       height / 2,
       width * 0.52
     );
-    vignette.addColorStop(0, 'rgba(255,253,249,0.32)');
-    vignette.addColorStop(0.68, 'rgba(247,244,239,0)');
-    vignette.addColorStop(1, 'rgba(72,66,56,0.18)');
+    vignette.addColorStop(0, 'rgba(255,251,248,0.34)');
+    vignette.addColorStop(0.68, 'rgba(251,245,241,0)');
+    vignette.addColorStop(1, 'rgba(92,52,60,0.16)');
     ctx.fillStyle = vignette;
     ctx.fillRect(0, 0, width, height);
 
@@ -230,13 +230,13 @@ function createInvitationCardTexture(): THREE.CanvasTexture {
       const x = Math.random() * width;
       const y = Math.random() * height;
       ctx.fillStyle =
-        i % 2 === 0 ? 'rgba(44,43,41,0.025)' : 'rgba(255,255,255,0.24)';
+        i % 2 === 0 ? 'rgba(59,35,40,0.025)' : 'rgba(255,255,255,0.26)';
       ctx.fillRect(x, y, 2, 2);
     }
 
     // Fine debossed inner arch hairline framing the typography inside the cut-out window
     ctx.save();
-    ctx.strokeStyle = 'rgba(126, 130, 100, 0.42)';
+    ctx.strokeStyle = 'rgba(158, 78, 88, 0.42)';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(228, 178);
@@ -251,7 +251,7 @@ function createInvitationCardTexture(): THREE.CanvasTexture {
     ctx.stroke();
     ctx.restore();
 
-    // Small olive-gold accent medallions centered behind the 4 corner piercings of Layer 4
+    // Small rosewood-gold accent medallions centered behind the 4 corner piercings of Layer 4
     const cornerDots: Array<[number, number]> = [
       [91, 92],
       [width - 91, 92],
@@ -259,20 +259,20 @@ function createInvitationCardTexture(): THREE.CanvasTexture {
       [width - 91, height - 92],
     ];
     cornerDots.forEach(([cx, cy]) => {
-      ctx.fillStyle = '#7E8264';
+      ctx.fillStyle = '#9E4E58';
       ctx.beginPath();
       ctx.arc(cx, cy, 18, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#C7B896';
+      ctx.fillStyle = '#DFB495';
       ctx.beginPath();
       ctx.arc(cx, cy, 8, 0, Math.PI * 2);
       ctx.fill();
     });
 
-    // Small top olive sprig motif
+    // Small top rosewood sprig motif
     ctx.save();
     ctx.translate(width / 2, 204);
-    ctx.strokeStyle = '#7E8264';
+    ctx.strokeStyle = '#9E4E58';
     ctx.lineWidth = 2.6;
     ctx.beginPath();
     ctx.moveTo(-30, 10);
@@ -290,38 +290,44 @@ function createInvitationCardTexture(): THREE.CanvasTexture {
     ctx.restore();
 
     // Micro header
-    ctx.fillStyle = '#4E4A44';
+    ctx.fillStyle = '#6D4B52';
     ctx.font = '600 28px "Montserrat", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('YOU ARE CORDIALLY INVITED', width / 2, 272);
 
     // Script couple names
-    ctx.fillStyle = '#232220';
+    ctx.fillStyle = '#3B2328';
     ctx.font = '400 144px "Allura", cursive';
     ctx.fillText(WEDDING_CONFIG.coupleNames, width / 2, 408);
 
-    // Hairline dividers + wedding date
-    ctx.strokeStyle = 'rgba(104, 108, 81, 0.65)';
-    ctx.lineWidth = 2.2;
-    ctx.beginPath();
-    ctx.moveTo(width / 2 - 180, 526);
-    ctx.lineTo(width / 2 - 98, 526);
-    ctx.moveTo(width / 2 + 98, 526);
-    ctx.lineTo(width / 2 + 180, 526);
-    ctx.stroke();
+    // Hairline dividers + wedding date (if provided)
+    if (WEDDING_CONFIG.displayDate) {
+      ctx.strokeStyle = 'rgba(158, 78, 88, 0.65)';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(width / 2 - 180, 526);
+      ctx.lineTo(width / 2 - 98, 526);
+      ctx.moveTo(width / 2 + 98, 526);
+      ctx.lineTo(width / 2 + 180, 526);
+      ctx.stroke();
 
-    ctx.fillStyle = '#232220';
-    ctx.font = 'italic 500 48px "Cormorant Garamond", serif';
-    ctx.fillText(WEDDING_CONFIG.displayDate, width / 2, 526);
+      ctx.fillStyle = '#3B2328';
+      ctx.font = 'italic 500 48px "Cormorant Garamond", serif';
+      ctx.fillText(WEDDING_CONFIG.displayDate, width / 2, 526);
+    }
 
     // Location micro-label
-    ctx.fillStyle = '#4E4A44';
+    ctx.fillStyle = '#6D4B52';
     ctx.font = '600 25px "Montserrat", sans-serif';
-    ctx.fillText(WEDDING_CONFIG.locationSummary.toUpperCase(), width / 2, 592);
+    ctx.fillText(
+      WEDDING_CONFIG.locationSummary.toUpperCase(),
+      width / 2,
+      WEDDING_CONFIG.displayDate ? 592 : 536
+    );
 
     // Gentle cue inside the card itself
-    ctx.fillStyle = '#62674C';
+    ctx.fillStyle = '#823D46';
     ctx.font = 'italic 500 34px "Cormorant Garamond", serif';
     ctx.fillText('Tap to enter our celebration', width / 2, 676);
   }
@@ -332,7 +338,7 @@ function createInvitationCardTexture(): THREE.CanvasTexture {
   return texture;
 }
 
-/** Render warm champagne-gold & olive wax seal crest */
+/** Render warm rosewood & champagne-gold wax seal crest */
 function createWaxSealTexture(): THREE.CanvasTexture {
   const size = 256;
   const canvas = document.createElement('canvas');
@@ -342,23 +348,23 @@ function createWaxSealTexture(): THREE.CanvasTexture {
 
   if (ctx) {
     const grad = ctx.createRadialGradient(110, 96, 18, 128, 128, 126);
-    grad.addColorStop(0, '#969C77');
-    grad.addColorStop(0.72, '#7E8264');
-    grad.addColorStop(1, '#5D6147');
+    grad.addColorStop(0, '#B86A73');
+    grad.addColorStop(0.72, '#9E4E58');
+    grad.addColorStop(1, '#7A3841');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, size, size);
 
-    ctx.strokeStyle = 'rgba(247, 244, 239, 0.55)';
+    ctx.strokeStyle = 'rgba(251, 245, 241, 0.6)';
     ctx.lineWidth = 3.2;
     ctx.beginPath();
     ctx.arc(128, 128, 90, 0, Math.PI * 2);
     ctx.stroke();
 
-    ctx.fillStyle = '#F7F4EF';
+    ctx.fillStyle = '#FBF5F1';
     ctx.font = 'italic 500 58px "Cormorant Garamond", serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('C&J', 128, 130);
+    ctx.fillText(WEDDING_CONFIG.sealInitials, 128, 130);
   }
 
   const texture = new THREE.CanvasTexture(canvas);
@@ -668,19 +674,19 @@ const Envelope3DScene: React.FC<{
     blossomOuterGeom,
     blossomInnerGeom,
   } = useMemo(() => {
-    const sTex = createCottonPaperTexture('#D8DFE3');
+    const sTex = createCottonPaperTexture('#EBD0CE');
     const lTex = createBotanicalLinerTexture();
     const pfTex = createSlatePocketTexture();
     const cTex = createInvitationCardTexture();
-    const bPaperTex = createPaperLayerTexture('#D4DCE0', {
+    const bPaperTex = createPaperLayerTexture('#ECC7BD', {
       innerShadow: true,
     });
-    const mPaperTex = createPaperLayerTexture('#CBD2C1', {
+    const mPaperTex = createPaperLayerTexture('#F3DADC', {
       innerShadow: true,
     });
-    const fPaperTex = createPaperLayerTexture('#F2EDE3', {
+    const fPaperTex = createPaperLayerTexture('#F8EFE9', {
       innerShadow: true,
-      hairlineColor: 'rgba(126, 130, 100, 0.38)',
+      hairlineColor: 'rgba(158, 78, 88, 0.36)',
     });
     const wTex = createWaxSealTexture();
 
@@ -1030,7 +1036,7 @@ const Envelope3DScene: React.FC<{
     rotationZ: number
   ) => (
     <group position={position} rotation={[0, 0, rotationZ]}>
-      {/* Olive leaves fanning along the arch corner */}
+      {/* Eucalyptus leaves fanning along the arch corner */}
       <mesh
         geometry={oliveLeafGeom}
         position={[-0.01, 0.01, 0]}
@@ -1040,7 +1046,7 @@ const Envelope3DScene: React.FC<{
         receiveShadow
       >
         <meshStandardMaterial
-          color="#7E8264"
+          color="#7D8E6C"
           roughness={0.86}
           transparent
           opacity={1}
@@ -1055,7 +1061,7 @@ const Envelope3DScene: React.FC<{
         receiveShadow
       >
         <meshStandardMaterial
-          color="#969C7B"
+          color="#93A382"
           roughness={0.86}
           transparent
           opacity={1}
@@ -1070,7 +1076,7 @@ const Envelope3DScene: React.FC<{
         receiveShadow
       >
         <meshStandardMaterial
-          color="#888E6E"
+          color="#6E7F5E"
           roughness={0.86}
           transparent
           opacity={1}
@@ -1081,7 +1087,7 @@ const Envelope3DScene: React.FC<{
       <group position={[0.005, 0.005, 0.0024]}>
         <mesh geometry={blossomOuterGeom} castShadow receiveShadow>
           <meshStandardMaterial
-            color="#FAF7F1"
+            color="#FFF7F4"
             roughness={0.84}
             transparent
             opacity={1}
@@ -1095,7 +1101,7 @@ const Envelope3DScene: React.FC<{
           receiveShadow
         >
           <meshStandardMaterial
-            color="#EAE2D3"
+            color="#F4D0D2"
             roughness={0.84}
             transparent
             opacity={1}
@@ -1104,7 +1110,7 @@ const Envelope3DScene: React.FC<{
         <mesh position={[0, 0, 0.0042]} rotation={[Math.PI / 2, 0, 0]} castShadow>
           <cylinderGeometry args={[0.012, 0.013, 0.0022, 18]} />
           <meshStandardMaterial
-            color="#B8A276"
+            color="#C4936E"
             roughness={0.62}
             metalness={0.14}
             transparent
@@ -1189,7 +1195,7 @@ const Envelope3DScene: React.FC<{
           </group>
         </group>
 
-        {/* Top-center paper-cut olive crest */}
+        {/* Top-center paper-cut botanical crest */}
         <group position={[0, 0.448, 0.0168]}>
           <mesh
             geometry={oliveLeafGeom}
@@ -1199,7 +1205,7 @@ const Envelope3DScene: React.FC<{
             castShadow
           >
             <meshStandardMaterial
-              color="#7E8264"
+              color="#7D8E6C"
               roughness={0.86}
               transparent
               opacity={1}
@@ -1213,7 +1219,7 @@ const Envelope3DScene: React.FC<{
             castShadow
           >
             <meshStandardMaterial
-              color="#7E8264"
+              color="#7D8E6C"
               roughness={0.86}
               transparent
               opacity={1}
@@ -1221,7 +1227,7 @@ const Envelope3DScene: React.FC<{
           </mesh>
           <mesh geometry={blossomInnerGeom} position={[0, 0.004, 0.0018]} scale={0.78} castShadow>
             <meshStandardMaterial
-              color="#FAF7F1"
+              color="#FFF7F4"
               roughness={0.84}
               transparent
               opacity={1}
@@ -1230,7 +1236,7 @@ const Envelope3DScene: React.FC<{
         </group>
       </group>
 
-      {/* Fresh Dusty Slate Blue Envelope with Curved Flap & Botanical Liner */}
+      {/* Dusty Rose-Blush Envelope with Curved Flap & Botanical Liner */}
       <group
         ref={envelopeGroupRef}
         onClick={(e) => {
@@ -1244,14 +1250,14 @@ const Envelope3DScene: React.FC<{
         <mesh geometry={backBodyGeom} position={[0, 0, -0.025]} receiveShadow>
           <meshStandardMaterial
             map={slateTex}
-            color="#CFD7DC"
+            color="#E4C1C0"
             roughness={0.88}
             transparent
             opacity={1}
           />
         </mesh>
 
-        {/* Botanical Olive-Leaf Interior Liner */}
+        {/* Botanical Interior Liner */}
         <mesh geometry={linerPlaneGeom} position={[0, 0, -0.008]}>
           <meshStandardMaterial
             map={linerTex}
@@ -1270,7 +1276,7 @@ const Envelope3DScene: React.FC<{
         >
           <meshStandardMaterial
             map={slateTex}
-            color="#D5DDE1"
+            color="#E9C9C8"
             roughness={0.88}
             transparent
             opacity={1}
@@ -1284,7 +1290,7 @@ const Envelope3DScene: React.FC<{
         >
           <meshStandardMaterial
             map={slateTex}
-            color="#D1D9DE"
+            color="#E6C4C3"
             roughness={0.88}
             transparent
             opacity={1}
@@ -1311,7 +1317,7 @@ const Envelope3DScene: React.FC<{
           <mesh geometry={topFlapGeom} castShadow receiveShadow>
             <meshStandardMaterial
               map={slateTex}
-              color="#DCE2E6"
+              color="#EED2D1"
               roughness={0.86}
               transparent
               opacity={1}
@@ -1334,12 +1340,12 @@ const Envelope3DScene: React.FC<{
             />
           </mesh>
 
-          {/* Centered Olive Wax Seal */}
+          {/* Centered Rosewood Wax Seal */}
           <group ref={sealGroupRef} position={[0, -0.75, 0.026]}>
             <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
               <cylinderGeometry args={[0.145, 0.16, 0.022, 36]} />
               <meshStandardMaterial
-                color="#7E8264"
+                color="#9E4E58"
                 roughness={0.44}
                 metalness={0.14}
                 transparent
@@ -1567,7 +1573,7 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Wedding Invitation Envelope"
-      className="fixed inset-0 z-40 flex flex-col items-center justify-end px-4 py-12 bg-[#242321]/74 backdrop-blur-md"
+      className="fixed inset-0 z-40 flex flex-col items-center justify-end px-4 py-12 bg-[#2B1B1F]/78 backdrop-blur-md"
     >
       {/* Full-column 3D Canvas */}
       <div
@@ -1616,8 +1622,8 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({
           />
           <directionalLight
             position={[-3, -1.5, 3]}
-            intensity={0.38}
-            color="#DCE2E6"
+            intensity={0.42}
+            color="#F4DFDE"
           />
           <Envelope3DScene
             animRef={animRef}
@@ -1634,14 +1640,14 @@ export const EnvelopeIntro: React.FC<EnvelopeIntroProps> = ({
         {phase === 'closed' || phase === 'opening' ? (
           <p
             ref={openHintRef}
-            className="font-serif italic text-sm text-[#F7F4EF]/80 text-center"
+            className="font-serif italic text-sm text-[#FBF5F1]/90 text-center"
           >
             Tap the wax seal to open
           </p>
         ) : (
           <p
             ref={enterHintRef}
-            className="opacity-0 font-serif italic text-sm text-[#F7F4EF]/80 text-center"
+            className="opacity-0 font-serif italic text-sm text-[#FBF5F1]/90 text-center"
           >
             Click the paper to continue
           </p>

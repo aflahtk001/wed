@@ -34,7 +34,7 @@ function renderSplitLetters(
 export const VisitorNoteSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const letterContainerRef = useRef<HTMLDivElement>(null);
-  const { heading, paragraphs, signature } = WEDDING_CONFIG.visitorNote;
+  const { bride, groom } = WEDDING_CONFIG;
 
   useGSAP(
     () => {
@@ -74,54 +74,71 @@ export const VisitorNoteSection: React.FC = () => {
     <section
       ref={sectionRef}
       aria-labelledby="visitor-note-heading"
-      className="relative bg-[#DCE2E6] text-[#2C2B29]"
+      className="relative bg-[#F4DFDE] text-[#3B2328]"
     >
-      {/* Top torn edge transitioning from alabaster into slate blue */}
-      <TornPaperDivider fill="#F7F4EF" position="top" variant={2} />
+      {/* Top torn edge transitioning from blush cream into dusty rose linen */}
+      <TornPaperDivider fill="#FBF5F1" position="top" variant={2} />
 
       <div className="paper-texture px-8 py-12 text-center">
         <div className="flex flex-col items-center">
           <div className="reveal-group flex flex-col items-center">
             <div className="reveal-item mb-4">
-              <HeartEnvelopeIcon className="w-11 h-11 text-[#2C2B29]" />
+              <HeartEnvelopeIcon className="w-11 h-11 text-[#823D46]" />
             </div>
 
             <h2
               id="visitor-note-heading"
-              className="reveal-item font-sans text-[11px] font-medium tracking-[0.26em] uppercase text-[#2C2B29]"
+              className="reveal-item font-sans text-[11px] font-medium tracking-[0.26em] uppercase text-[#3B2328]"
             >
-              {heading}
+              BRIDE &amp; GROOM
             </h2>
 
             <div
-              className="reveal-item mt-2 h-px w-10 bg-[#7E8264]/70"
+              className="reveal-item mt-2 h-px w-10 bg-[#9E4E58]/60"
               aria-hidden="true"
             />
           </div>
 
           {/* Scrubbed letter-by-letter reveal container */}
-          <div ref={letterContainerRef} className="w-full">
-            <div className="mt-6 space-y-4 font-serif text-[1.12rem] leading-[1.7] text-[#2C2B29]/90">
-              {paragraphs.map((paragraph, index) => (
-                <p key={index}>
-                  <span className="sr-only">{paragraph}</span>
-                  <span aria-hidden="true">{renderSplitLetters(paragraph)}</span>
-                </p>
-              ))}
+          <div ref={letterContainerRef} className="w-full mt-7 space-y-6">
+            <div>
+              <p className="font-script text-[2.25rem] leading-tight text-[#3B2328]">
+                <span className="sr-only">{bride.name}</span>
+                <span aria-hidden="true">
+                  {renderSplitLetters(bride.name, { preserveLigatures: true })}
+                </span>
+              </p>
+              <p className="mt-1 font-serif text-[1.08rem] leading-relaxed text-[#52353B]">
+                <span className="sr-only">{bride.parents}</span>
+                <span aria-hidden="true">{renderSplitLetters(bride.parents)}</span>
+              </p>
             </div>
 
-            <p className="mt-6 font-script text-[1.95rem] leading-tight text-[#2C2B29]">
-              <span className="sr-only">{signature}</span>
-              <span aria-hidden="true">
-                {renderSplitLetters(signature, { preserveLigatures: true })}
-              </span>
+            <p
+              className="reveal-item font-serif italic text-xl text-[#9E4E58]"
+              aria-hidden="true"
+            >
+              &amp;
             </p>
+
+            <div>
+              <p className="font-script text-[2.25rem] leading-tight text-[#3B2328]">
+                <span className="sr-only">{groom.name}</span>
+                <span aria-hidden="true">
+                  {renderSplitLetters(groom.name, { preserveLigatures: true })}
+                </span>
+              </p>
+              <p className="mt-1 font-serif text-[1.08rem] leading-relaxed text-[#52353B]">
+                <span className="sr-only">{groom.parents}</span>
+                <span aria-hidden="true">{renderSplitLetters(groom.parents)}</span>
+              </p>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom torn edge transitioning back into warm alabaster */}
-      <TornPaperDivider fill="#F7F4EF" position="bottom" variant={3} />
+      {/* Bottom torn edge transitioning back into warm blush cream */}
+      <TornPaperDivider fill="#FBF5F1" position="bottom" variant={3} />
     </section>
   );
 };
