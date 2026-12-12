@@ -29,7 +29,7 @@ export const WEDDING_CONFIG = {
   targetIsoDate: '',
   locationSummary: 'Perumbavoor · Alapuzha',
   musicSrc: '/audio/foldex-209_pMnApfBm.mp3',
-  whatsappPhone: 'YOUR_PHONE_NUMBER',
+  whatsappPhone: '918089787603',
   bride: {
     name: 'Fathima Salim',
     parents: 'D/o Salim E P & Soudha Salim',
